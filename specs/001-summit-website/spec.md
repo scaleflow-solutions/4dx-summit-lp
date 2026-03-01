@@ -87,7 +87,7 @@ The client (event organizer) manages all website content through a visual conten
 
 ### Functional Requirements
 
-- **FR-001**: The website MUST present a marketing landing experience with sections: Hero, About, Agenda/Schedule, Speakers, Venue, FAQ, and Apply/Register.
+- **FR-001**: The website MUST be a multi-page site with dedicated pages for: Home (hero + overview), About, Agenda/Schedule, Speakers, Venue, FAQ, and Apply/Register, connected by a shared navigation header and footer.
 - **FR-002**: All website content MUST be managed through Sanity CMS, allowing non-technical users to update text, images, schedules, speakers, and FAQ without developer involvement.
 - **FR-003**: The application form MUST present two distinct attendee paths: "Local Attendee" and "Traveler Attendee," determined by user selection at the start of the form.
 - **FR-004**: The Local Attendee form MUST collect: full name, email, phone, company/organization, job title, and optional document upload.
@@ -97,6 +97,7 @@ The client (event organizer) manages all website content through a visual conten
 - **FR-008**: The website MUST be fully responsive across desktop, tablet, and mobile devices.
 - **FR-009**: The website MUST follow the 4DX brand identity adapted to a light color scheme (ivory/white backgrounds, dark text, gold accents).
 - **FR-010**: The website MUST support file uploads up to 10MB per file in formats: PDF, JPG, PNG.
+- **FR-013**: The application form MUST be protected by invisible CAPTCHA (Cloudflare Turnstile) to prevent automated spam submissions.
 - **FR-011**: The website MUST be built with static site generation / incremental static regeneration to ensure fast page loads and SEO optimization.
 - **FR-012**: The summit name, logo, and key branding elements MUST be configurable through the CMS so they can be changed without code modifications.
 
@@ -104,10 +105,19 @@ The client (event organizer) manages all website content through a visual conten
 
 - **Summit**: The central event entity — name, date(s), location, description, hero image, tagline. Managed in CMS.
 - **Speaker**: A summit presenter — name, photo, bio, job title, company, talk title, session time. Managed in CMS.
-- **Agenda Item**: A scheduled session — title, description, time slot, speaker(s), track/category. Managed in CMS.
+- **Agenda Item**: A scheduled session — title, description, day, time slot, speaker(s). Single-track format (one session at a time). Multi-day summit with agenda organized by day. Managed in CMS.
 - **Attendee Submission**: A form submission — personal details, attendee type (local/traveler), flight details (if traveler), uploaded documents, submission timestamp, confirmation status.
 - **FAQ Entry**: A question-answer pair — question, answer, display order. Managed in CMS.
 - **Venue**: Location details — name, address, map embed, directions, photos. Managed in CMS.
+
+## Clarifications
+
+### Session 2026-03-01
+
+- Q: Single-page or multi-page site architecture? → A: Multi-page — each section (About, Agenda, Speakers, Venue, FAQ) is its own page with shared navigation, plus a dedicated `/apply` page for the registration form.
+- Q: Summit agenda structure (days/tracks)? → A: Multi-day, single track — one session at a time, organized by day.
+- Q: How should the public form be protected from spam? → A: CAPTCHA protection using Cloudflare Turnstile (invisible, privacy-friendly).
+- Q: Which transactional email provider for confirmation emails? → A: Resend (modern, free tier of 3,000 emails/month, simple dashboard).
 
 ## Assumptions
 
@@ -116,7 +126,7 @@ The client (event organizer) manages all website content through a visual conten
 - **Airtable for submissions**: Airtable is used as the non-technical data tool because it natively supports file attachments on rows, has a spreadsheet-like interface familiar to non-technical users, and offers an API for programmatic record creation. This is preferable to Google Sheets, which does not natively support file attachments on cells — files would need to be stored separately (Google Drive) with links, creating a fragmented experience for the organizer. Airtable keeps everything in one place.
 - **No authentication for attendees**: The application form is publicly accessible; no user account or login is required to submit.
 - **No payment processing**: The summit application is free; no checkout or payment flow is needed.
-- **Confirmation email**: A simple transactional email confirming receipt of the application. Full email customization is out of scope for this spec.
+- **Confirmation email**: A simple transactional email sent via Resend confirming receipt of the application. Resend provides a free tier of 3,000 emails/month and a monitoring dashboard. Full email template customization is out of scope for this spec.
 - **Summit branding placeholder**: The current 4DX name and logo are placeholders. The CMS MUST allow the client to change the summit name and upload a new logo without code changes.
 
 ## Success Criteria *(mandatory)*

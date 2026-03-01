@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* ─── 4DX Brand Design Tokens ─────────────────────────────────────────────── */
+
+@theme {
+  /* Colors */
+  --color-obsidian: #0a0a0a;
+  --color-ink: #111111;
+  --color-ink-muted: #1a1a1a;
+  --color-gold: #c9963a;
+  --color-gold-light: #d9ab52;
+  --color-gold-dark: #a87a28;
+  --color-ivory: #f6f4ef;
+  --color-ivory-dark: #ede9e1;
+  --color-white: #ffffff;
+  --color-mist: #d4d0ca;
+  --color-silver: #a8a8a8;
+  --color-silver-dark: #888888;
+  --color-surface: #fafaf8;
+  --color-border: #e8e4dc;
+
+  /* Typography */
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-body: "Nunito Sans", system-ui, sans-serif;
+  --font-serif: "Cormorant", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Font sizes — fluid type scale */
+  --font-size-xs: clamp(0.75rem, 1.5vw, 0.875rem);
+  --font-size-sm: clamp(0.875rem, 1.75vw, 1rem);
+  --font-size-base: clamp(1rem, 2vw, 1.125rem);
+  --font-size-lg: clamp(1.125rem, 2.25vw, 1.25rem);
+  --font-size-xl: clamp(1.25rem, 2.5vw, 1.5rem);
+  --font-size-2xl: clamp(1.5rem, 3vw, 2rem);
+  --font-size-3xl: clamp(2rem, 4vw, 3rem);
+  --font-size-4xl: clamp(2.5rem, 5vw, 4rem);
+  --font-size-5xl: clamp(3rem, 6vw, 5rem);
+  --font-size-6xl: clamp(3.5rem, 8vw, 7rem);
+
+  /* Spacing */
+  --spacing-section: clamp(4rem, 8vw, 8rem);
+  --spacing-section-sm: clamp(2.5rem, 5vw, 5rem);
+
+  /* Border radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-gold: 0 4px 24px rgba(201, 150, 58, 0.15);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 8px 32px rgba(0, 0, 0, 0.1);
+
+  /* Transitions */
+  --transition-base: 200ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Z-indices */
+  --z-nav: 50;
+  --z-modal: 100;
+  --z-toast: 200;
+}
+
+/* ─── Base Styles ──────────────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-obsidian);
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: 1.7;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-obsidian);
+  }
+
+  /* Gold text selection */
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-white);
+  }
+
+  /* Focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+
+  /* Smooth scroll anchor offset for fixed navbar */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* ─── Utility Classes ──────────────────────────────────────────────────────── */
+
+@layer utilities {
+  /* Gold gradient text */
+  .text-gold-gradient {
+    background: linear-gradient(
+      135deg,
+      var(--color-gold-dark) 0%,
+      var(--color-gold) 50%,
+      var(--color-gold-light) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Section spacing */
+  .section-padding {
+    padding-top: var(--spacing-section);
+    padding-bottom: var(--spacing-section);
+  }
+
+  .section-padding-sm {
+    padding-top: var(--spacing-section-sm);
+    padding-bottom: var(--spacing-section-sm);
+  }
+
+  /* Subtle grid background */
+  .bg-grid {
+    background-image: linear-gradient(
+        rgba(201, 150, 58, 0.04) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, rgba(201, 150, 58, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Gold divider */
+  .divider-gold {
+    width: 3rem;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--color-gold),
+      var(--color-gold-light)
+    );
+    border-radius: var(--radius-full);
+  }
+}
