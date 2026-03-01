@@ -98,6 +98,11 @@ function buildConfirmationHtml(opts: ConfirmationEmailOptions): string {
 export async function sendConfirmationEmail(
   opts: ConfirmationEmailOptions
 ): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey || apiKey === "placeholder") {
+    console.log("[resend] No API key — skipping email to", opts.to);
+    return; // demo mode — skip sending
+  }
   await resend.emails.send({
     from: FROM,
     to: opts.to,

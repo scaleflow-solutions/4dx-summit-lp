@@ -1,15 +1,21 @@
 import Airtable from "airtable";
 import type { ApplicationInput } from "@/lib/validations/application";
 
-const base = new Airtable({ apiKey: process.env.AIRTABLE_API_KEY }).base(
-  process.env.AIRTABLE_BASE_ID!
-);
-
+const apiKey = process.env.AIRTABLE_API_KEY;
+const baseId = process.env.AIRTABLE_BASE_ID;
 const TABLE = process.env.AIRTABLE_TABLE_NAME ?? "Attendee Submissions";
+
+const isConfigured =
+  apiKey && apiKey !== "placeholder" && baseId && baseId !== "placeholder";
+
+const base = isConfigured
+  ? new Airtable({ apiKey }).base(baseId!)
+  : null;
 
 // ─── Check for duplicate email ──────────────────────────────────────────────
 
 export async function emailExists(email: string): Promise<boolean> {
+  if (!base) return false; // demo mode — allow all submissions
   const records = await base(TABLE)
     .select({
       filterByFormula: `{Email} = "${email.toLowerCase()}"`,
@@ -17,7 +23,6 @@ export async function emailExists(email: string): Promise<boolean> {
       fields: ["Email"],
     })
     .firstPage();
-
   return records.length > 0;
 }
 
@@ -27,6 +32,8 @@ export async function createAttendeeRecord(
   data: ApplicationInput,
   fileUrls: string[] = []
 ): Promise<string> {
+  if (!base) return "demo-record-id"; // demo mode — skip Airtable write
+
   const baseFields: Record<string, unknown> = {
     "Full Name": data.fullName,
     Email: data.email.toLowerCase(),
@@ -57,5 +64,6 @@ export async function createAttendeeRecord(
 // ─── Mark confirmation sent ─────────────────────────────────────────────────
 
 export async function markConfirmationSent(recordId: string): Promise<void> {
+  if (!base || recordId === "demo-record-id") return; // demo mode — skip
   await base(TABLE).update(recordId, { "Confirmation Sent": true });
 }

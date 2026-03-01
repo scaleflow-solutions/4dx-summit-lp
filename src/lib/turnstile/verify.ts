@@ -12,16 +12,10 @@ interface TurnstileVerifyResponse {
 export async function verifyTurnstileToken(token: string): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
 
-  if (!secret) {
-    // Allow in development if secret not configured
-    if (process.env.NODE_ENV === "development") return true;
-    throw new Error("TURNSTILE_SECRET_KEY is not set");
-  }
+  // Bypass when not configured (demo mode / missing credentials)
+  if (!secret || secret === "placeholder") return true;
 
-  const body = new URLSearchParams({
-    secret,
-    response: token,
-  });
+  const body = new URLSearchParams({ secret, response: token });
 
   const res = await fetch(VERIFY_URL, {
     method: "POST",
