@@ -9,8 +9,21 @@ function cacheKey(prompt: string) {
   return createHash("md5").update(prompt).digest("hex");
 }
 
+// Ensure the cache dir exists once per process lifetime
+let cacheDirReady = false;
 function ensureCacheDir() {
+  if (cacheDirReady) return;
   if (!existsSync(CACHE_DIR)) mkdirSync(CACHE_DIR, { recursive: true });
+  cacheDirReady = true;
+}
+
+/** Extracts the base64 payload from the first data:image URL found in an array of parts. */
+function extractBase64(parts: unknown[]): string | null {
+  for (const part of parts) {
+    const url: string = (part as Record<string, Record<string, string>>)?.image_url?.url ?? "";
+    if (url.startsWith("data:image")) return url.split(",")[1];
+  }
+  return null;
 }
 
 /**
@@ -70,30 +83,13 @@ export async function GET(request: Request) {
     const data = await res.json();
     const message = data?.choices?.[0]?.message;
 
-    let b64: string | null = null;
-
-    if (Array.isArray(message?.images)) {
-      for (const img of message.images) {
-        const url: string = img?.image_url?.url ?? "";
-        if (url.startsWith("data:image")) {
-          b64 = url.split(",")[1];
-          break;
-        }
-      }
-    }
-
-    if (!b64 && Array.isArray(message?.content)) {
-      for (const part of message.content) {
-        const url: string = part?.image_url?.url ?? "";
-        if (url.startsWith("data:image")) {
-          b64 = url.split(",")[1];
-          break;
-        }
-      }
-    }
+    // Check message.images[] first (OpenRouter custom field), then message.content[]
+    const b64 =
+      extractBase64(Array.isArray(message?.images) ? message.images : []) ??
+      extractBase64(Array.isArray(message?.content) ? message.content : []);
 
     if (!b64) {
-      console.error("[ai-image] No image data in response. Keys:", Object.keys(message ?? {}));
+      console.error("[ai-image] No image data in response. Message keys:", Object.keys(message ?? {}));
       return NextResponse.json({ error: "No image data in response" }, { status: 502 });
     }
 

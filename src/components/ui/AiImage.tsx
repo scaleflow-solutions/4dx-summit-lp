@@ -30,28 +30,26 @@ export function AiImage({
   fallback,
 }: AiImageProps) {
   const [src, setSrc] = useState<string | null>(null);
-  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const apiUrl = `/api/ai-image?prompt=${encodeURIComponent(prompt)}`;
+    const controller = new AbortController();
     // GET request — follows the redirect to /generated/[hash].png.
     // response.url is the final URL after any redirects.
-    fetch(apiUrl, { method: "GET" })
+    fetch(`/api/ai-image?prompt=${encodeURIComponent(prompt)}`, {
+      signal: controller.signal,
+    })
       .then((r) => {
         if (r.ok) {
           // Extract just the pathname from the absolute redirect URL so
           // next/image receives "/generated/[hash].png" not "http://localhost:3001/..."
           setSrc(new URL(r.url).pathname);
-        } else {
-          setFailed(true);
         }
       })
-      .catch(() => setFailed(true));
+      .catch((err) => {
+        if (err.name !== "AbortError") setSrc(null);
+      });
+    return () => controller.abort();
   }, [prompt]);
-
-  if (failed || (!src && !fallback)) {
-    return fallback ? <>{fallback}</> : null;
-  }
 
   if (!src) {
     return fallback ? <>{fallback}</> : null;

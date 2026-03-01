@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Navigation, Summit } from "@/types";
 import { urlForImage } from "@/lib/sanity/image";
 import { MobileMenu } from "./MobileMenu";
@@ -27,8 +27,9 @@ export function Navbar({ navigation, summit }: NavbarProps) {
 
   const closeMobile = useCallback(() => setMobileOpen(false), []);
 
-  const sortedItems = [...(navigation?.items ?? [])].sort(
-    (a, b) => a.order - b.order
+  const sortedItems = useMemo(
+    () => [...(navigation?.items ?? [])].sort((a, b) => a.order - b.order),
+    [navigation]
   );
 
   // On the home page the navbar floats over the dark hero — use white text until scrolled

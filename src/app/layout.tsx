@@ -74,7 +74,7 @@ export default async function RootLayout({
       lang="en"
       className={`${syne.variable} ${nunitoSans.variable} ${cormorant.variable}`}
     >
-      <body className="min-h-screen bg-[var(--color-ivory)] antialiased">
+      <body className="min-h-screen bg-[var(--color-ivory)] antialiased" suppressHydrationWarning>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[var(--z-modal)] focus:bg-[var(--color-gold)] focus:px-4 focus:py-2 focus:text-white"

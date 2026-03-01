@@ -136,7 +136,7 @@ export function ApplicationForm() {
       {/* ── Turnstile CAPTCHA ── */}
       <div>
         <p className="mb-3 font-[family-name:var(--font-body)] text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-silver)]">
-          Security Check
+          Confirm you&rsquo;re not a robot
         </p>
         <Turnstile
           siteKey={TURNSTILE_SITE_KEY}
