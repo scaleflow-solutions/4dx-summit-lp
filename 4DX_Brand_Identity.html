@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4DX Ventures — Brand Identity Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,300;1,6..12,400&family=Syne:wght@400;500;600;700;800&family=Cormorant:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ─────────────────────────────────────────
+     ROOT TOKENS
+  ───────────────────────────────────────── */
+  :root {
+    /* Colors */
+    --obsidian:  #0A0A0A;
+    --ink:       #111111;
+    --charcoal:  #1C1C1C;
+    --graphite:  #3D3D3D;
+    --smoke:     #6B6B6B;
+    --silver:    #A8A8A8;
+    --mist:      #D4D0CA;
+    --ivory:     #F6F4EF;
+    --white:     #FFFFFF;
+    --gold:      #C9963A;
+    --gold-lt:   #E8C97A;
+    --gold-dk:   #8A6420;
+    --success:   #4A7C59;
+    --info:      #3A6494;
+    --warning:   #C9963A;
+    --error:     #8B3A3A;
+
+    /* Typography */
+    --font-display: 'Syne', sans-serif;
+    --font-body:    'Nunito Sans', sans-serif;
+    --font-serif:   'Cormorant', serif;
+    --font-mono:    'JetBrains Mono', monospace;
+
+    /* Spacing */
+    --sp-1:   4px;
+    --sp-2:   8px;
+    --sp-3:   12px;
+    --sp-4:   16px;
+    --sp-5:   24px;
+    --sp-6:   32px;
+    --sp-7:   48px;
+    --sp-8:   64px;
+    --sp-9:   96px;
+    --sp-10: 128px;
+
+    /* Radius */
+    --r-sm:   2px;
+    --r-md:   6px;
+    --r-lg:  12px;
+    --r-xl:  20px;
+    --r-full: 999px;
+
+    /* Elevation */
+    --shadow-sm:  0 1px 3px rgba(0,0,0,.4);
+    --shadow-md:  0 4px 16px rgba(0,0,0,.5);
+    --shadow-lg:  0 12px 40px rgba(0,0,0,.6);
+    --shadow-gold: 0 0 40px rgba(201,150,58,.15);
+  }
+
+  /* ─────────────────────────────────────────
+     RESET & BASE
+  ───────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--obsidian);
+    color: var(--ivory);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--gold); color: var(--obsidian); }
+
+  /* ─────────────────────────────────────────
+     STICKY NAV
+  ───────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,10,10,.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--charcoal);
+    padding: 0 var(--sp-8);
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: opacity .3s;
+  }
+  .nav-brand {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-brand span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    gap: var(--sp-6);
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ─────────────────────────────────────────
+     SECTIONS
+  ───────────────────────────────────────── */
+  section {
+    min-height: 100vh;
+    padding: calc(var(--sp-10) + 56px) var(--sp-8) var(--sp-10);
+    position: relative;
+  }
+  section:not(#cover) {
+    border-top: 1px solid var(--charcoal);
+  }
+
+  .section-label {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--sp-4);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    color: var(--white);
+    margin-bottom: var(--sp-5);
+  }
+  .section-desc {
+    font-size: 16px;
+    color: var(--silver);
+    max-width: 540px;
+    line-height: 1.75;
+    margin-bottom: var(--sp-9);
+  }
+
+  /* ─────────────────────────────────────────
+     SCROLL REVEAL
+  ───────────────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+  .reveal-delay-5 { transition-delay: .5s; }
+
+  /* ─────────────────────────────────────────
+     01 COVER
+  ───────────────────────────────────────── */
+  #cover {
+    background: var(--obsidian);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 var(--sp-8);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .cover-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,150,58,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,150,58,.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+  .cover-grid::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 15% 50%, rgba(201,150,58,.06) 0%, transparent 70%);
+  }
+
+  .cover-accent-line {
+    position: absolute;
+    top: 0; right: 200px;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(201,150,58,.3) 30%, rgba(201,150,58,.3) 70%, transparent);
+  }
+
+  .cover-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+  }
+
+  .cover-eyebrow {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--sp-6);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+  .cover-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .cover-wordmark {
+    font-family: var(--font-display);
+    font-size: clamp(80px, 14vw, 180px);
+    font-weight: 800;
+    line-height: .9;
+    letter-spacing: -.04em;
+    color: var(--white);
+    margin-bottom: 0;
+  }
+  .cover-wordmark em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .cover-sub {
+    font-family: var(--font-body);
+    font-size: clamp(12px, 1.2vw, 16px);
+    font-weight: 300;
+    letter-spacing: .5em;
+    text-transform: uppercase;
+    color: var(--silver);
+    margin-top: var(--sp-3);
+    margin-bottom: var(--sp-7);
+  }
+
+  .cover-divider {
+    width: 80px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: var(--sp-6);
+  }
+
+  .cover-tagline {
+    font-family: var(--font-serif);
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-style: italic;
+    color: var(--mist);
+    max-width: 560px;
+    line-height: 1.5;
+    margin-bottom: var(--sp-9);
+  }
+
+  .cover-meta {
+    position: absolute;
+    bottom: var(--sp-8);
+    left: var(--sp-8);
+    right: var(--sp-8);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid var(--charcoal);
+    padding-top: var(--sp-5);
+  }
+  .cover-meta-left {
+    font-size: 10px;
+    color: var(--smoke);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    line-height: 1.8;
+  }
+  .cover-meta-right {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--charcoal);
+    line-height: 1;
+  }
+
+  .cover-scroll-hint {
+    position: absolute;
+    bottom: var(--sp-8);
+    right: var(--sp-8);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--smoke);
+  }
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--graphite);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gold);
+    animation: scroll-sweep 2s ease-in-out infinite;
+  }
+  @keyframes scroll-sweep {
+    0% { left: -100%; }
+    50% { left: 100%; }
+    100% { left: 100%; }
+  }
+
+  /* ─────────────────────────────────────────
+     02 BRAND FOUNDATION
+  ───────────────────────────────────────── */
+  #foundation {
+    background: var(--ink);
+  }
+
+  .foundation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-6);
+    margin-bottom: var(--sp-8);
+  }
+  .foundation-card {
+    background: var(--charcoal);
+    border: 1px solid rgba(255,255,255,.05);
+    border-radius: var(--r-md);
+    padding: var(--sp-7);
+    position: relative;
+    overflow: hidden;
+  }
+  .foundation-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--gold);
+  }
+  .foundation-card h3 {
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--sp-4);
+  }
+  .foundation-card p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--mist);
+  }
+  .foundation-card.large {
+    grid-column: span 2;
+    background: rgba(201,150,58,.06);
+    border-color: rgba(201,150,58,.2);
+  }
+  .foundation-card.large p {
+    font-family: var(--font-serif);
+    font-size: clamp(20px, 3vw, 32px);
+    font-style: italic;
+    color: var(--ivory);
+    line-height: 1.5;
+  }
+
+  .pillars-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-8);
+  }
+  .pillar {
+    border: 1px solid var(--charcoal);
+    border-radius: var(--r-md);
+    padding: var(--sp-5) var(--sp-5) var(--sp-6);
+    position: relative;
+    transition: border-color .3s, transform .3s;
+  }
+  .pillar:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+  }
+  .pillar-num {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 800;
+    color: rgba(201,150,58,.15);
+    line-height: 1;
+    margin-bottom: var(--sp-3);
+  }
+  .pillar h4 {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: var(--sp-2);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .pillar p {
+    font-size: 12px;
+    color: var(--smoke);
+    line-height: 1.6;
+  }
+
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-4);
+  }
+  .metric {
+    background: var(--charcoal);
+    border-radius: var(--r-md);
+    padding: var(--sp-6);
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.04);
+  }
+  .metric-value {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: var(--sp-2);
+  }
+  .metric-label {
+    font-size: 11px;
+    color: var(--smoke);
+    text-transform: uppercase;
+    letter-spacing: .15em;
+  }
+
+  /* ─────────────────────────────────────────
+     03 COLOR SYSTEM
+  ───────────────────────────────────────── */
+  #colors {
+    background: var(--obsidian);
+  }
+
+  .color-group-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-bottom: var(--sp-4);
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--charcoal);
+  }
+
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-8);
+  }
+
+  .color-swatch {
+    border-radius: var(--r-md);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s;
+    position: relative;
+  }
+  .color-swatch:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+  .swatch-block {
+    height: 100px;
+    display: flex;
+    align-items: flex-end;
+    padding: var(--sp-3);
+  }
+  .swatch-copy {
+    font-size: 9px;
+    font-family: var(--font-mono);
+    background: rgba(0,0,0,.4);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity .2s;
+    backdrop-filter: blur(4px);
+  }
+  .color-swatch:hover .swatch-copy { opacity: 1; }
+  .swatch-info {
+    background: var(--charcoal);
+    padding: var(--sp-3) var(--sp-4);
+  }
+  .swatch-name {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 2px;
+    text-transform: capitalize;
+  }
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--smoke);
+  }
+
+  /* Copied toast */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--charcoal);
+    color: var(--gold);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 10px 20px;
+    border-radius: var(--r-full);
+    border: 1px solid var(--gold);
+    transition: transform .3s ease;
+    pointer-events: none;
+    z-index: 9999;
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .color-usage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-5);
+  }
+  .color-usage-card {
+    background: var(--charcoal);
+    border-radius: var(--r-md);
+    padding: var(--sp-6);
+    border: 1px solid rgba(255,255,255,.04);
+  }
+  .color-usage-card h4 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--silver);
+    margin-bottom: var(--sp-4);
+  }
+  .color-usage-bar {
+    display: flex;
+    height: 10px;
+    border-radius: var(--r-full);
+    overflow: hidden;
+    margin-bottom: var(--sp-3);
+    gap: 2px;
+  }
+  .usage-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+    font-size: 11px;
+    color: var(--smoke);
+  }
+  .usage-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .usage-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─────────────────────────────────────────
+     04 TYPOGRAPHY
+  ───────────────────────────────────────── */
+  #typography {
+    background: var(--ink);
+  }
+
+  .type-families {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-9);
+  }
+  .type-family-card {
+    background: var(--charcoal);
+    border-radius: var(--r-md);
+    padding: var(--sp-6);
+    border: 1px solid rgba(255,255,255,.04);
+  }
+  .type-role {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--sp-3);
+  }
+  .type-specimen-large {
+    font-size: clamp(28px, 4vw, 52px);
+    line-height: 1.05;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: var(--sp-4);
+  }
+  .type-specimen-large.serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .type-specimen-large.mono {
+    font-family: var(--font-mono);
+    font-size: clamp(18px, 2vw, 28px);
+    font-weight: 400;
+    color: var(--gold-lt);
+  }
+  .type-meta {
+    font-size: 11px;
+    color: var(--smoke);
+    line-height: 1.8;
+  }
+  .type-meta strong {
+    color: var(--silver);
+    font-weight: 600;
+  }
+
+  .type-scale-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--sp-9);
+  }
+  .type-scale-table th {
+    text-align: left;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid var(--charcoal);
+  }
+  .type-scale-table td {
+    padding: var(--sp-4);
+    border-bottom: 1px solid rgba(255,255,255,.03);
+    vertical-align: middle;
+  }
+  .type-scale-table tr:hover td {
+    background: rgba(255,255,255,.02);
+  }
+  .ts-name {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gold);
+  }
+  .ts-size {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--smoke);
+  }
+  .ts-weight {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--smoke);
+  }
+  .ts-specimen {
+    color: var(--white);
+  }
+
+  .weight-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-8);
+  }
+  .weight-item {
+    flex: 1;
+    min-width: 140px;
+    border: 1px solid var(--charcoal);
+    border-radius: var(--r-md);
+    padding: var(--sp-5);
+  }
+  .weight-label {
+    font-size: 9px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-bottom: var(--sp-3);
+  }
+  .weight-demo {
+    font-size: 24px;
+    color: var(--white);
+    font-family: var(--font-body);
+    line-height: 1.2;
+  }
+
+  /* ─────────────────────────────────────────
+     05 DESIGN TOKENS
+  ───────────────────────────────────────── */
+  #tokens {
+    background: var(--obsidian);
+  }
+
+  .tokens-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-8);
+    margin-bottom: var(--sp-8);
+  }
+  .token-group h3 {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--silver);
+    margin-bottom: var(--sp-5);
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--charcoal);
+  }
+
+  /* Spacing tokens */
+  .spacing-item {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-3);
+  }
+  .spacing-bar-wrap {
+    flex: 1;
+    height: 28px;
+    background: var(--charcoal);
+    border-radius: var(--r-sm);
+    position: relative;
+    overflow: hidden;
+  }
+  .spacing-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dk), var(--gold));
+    border-radius: var(--r-sm);
+    transition: width .5s ease;
+  }
+  .spacing-meta {
+    display: flex;
+    gap: var(--sp-4);
+    width: 200px;
+    flex-shrink: 0;
+  }
+  .spacing-token {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--gold);
+    width: 60px;
+  }
+  .spacing-val {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--smoke);
+  }
+
+  /* Radius tokens */
+  .radius-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-3);
+  }
+  .radius-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+  .radius-box {
+    width: 56px;
+    height: 56px;
+    background: var(--charcoal);
+    border: 2px solid var(--graphite);
+  }
+  .radius-token {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gold);
+    text-align: center;
+  }
+  .radius-px {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--smoke);
+    text-align: center;
+  }
+
+  /* Elevation */
+  .elevation-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-5);
+  }
+  .elevation-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+  .elevation-box {
+    width: 80px;
+    height: 56px;
+    background: var(--charcoal);
+    border-radius: var(--r-md);
+  }
+  .elevation-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--smoke);
+  }
+
+  /* Grid spec */
+  .grid-spec {
+    background: var(--charcoal);
+    border-radius: var(--r-md);
+    padding: var(--sp-6);
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-5);
+    border: 1px solid rgba(255,255,255,.04);
+  }
+  .spec-item {
+    text-align: center;
+  }
+  .spec-value {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: var(--sp-1);
+  }
+  .spec-label {
+    font-size: 10px;
+    color: var(--smoke);
+    text-transform: uppercase;
+    letter-spacing: .15em;
+  }
+
+  /* ─────────────────────────────────────────
+     06 BRAND ELEMENTS
+  ───────────────────────────────────────── */
+  #elements {
+    background: var(--ink);
+  }
+
+  .logo-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-8);
+  }
+  .logo-card {
+    border-radius: var(--r-lg);
+    padding: var(--sp-8);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-4);
+    border: 1px solid rgba(255,255,255,.06);
+    min-height: 180px;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-card.dark { background: var(--obsidian); }
+  .logo-card.light { background: var(--ivory); }
+  .logo-card.dont {
+    background: var(--charcoal);
+    border-color: rgba(139,58,58,.4);
+  }
+  .logo-card.dont::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 140%;
+    height: 2px;
+    background: rgba(139,58,58,.5);
+    transform: translate(-50%, -50%) rotate(-12deg);
+    pointer-events: none;
+  }
+  .logo-mark {
+    display: flex;
+    flex-direction: column;
+  }
+  .logo-4dx {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 800;
+    line-height: .9;
+    letter-spacing: -.02em;
+  }
+  .logo-card.dark .logo-4dx { color: var(--white); }
+  .logo-card.light .logo-4dx { color: var(--ink); }
+  .logo-card.dont .logo-4dx { color: var(--mist); opacity: .5; }
+  .logo-ventures {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .logo-card.dark .logo-ventures { color: var(--silver); }
+  .logo-card.light .logo-ventures { color: var(--graphite); }
+  .logo-card.dont .logo-ventures { color: var(--graphite); opacity: .5; }
+  .logo-rule {
+    height: 1.5px;
+    width: 56px;
+    margin-top: var(--sp-2);
+  }
+  .logo-card.dark .logo-rule { background: var(--gold); }
+  .logo-card.light .logo-rule { background: var(--gold-dk); }
+  .logo-card.dont .logo-rule { background: var(--graphite); opacity: .5; }
+  .logo-card-label {
+    font-size: 9px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  .logo-card.dark .logo-card-label { color: var(--smoke); }
+  .logo-card.light .logo-card-label { color: var(--graphite); }
+  .logo-card.dont .logo-card-label { color: var(--error); }
+
+  .voice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-5);
+    margin-bottom: var(--sp-8);
+  }
+  .voice-card {
+    border-radius: var(--r-md);
+    padding: var(--sp-6);
+    border: 1px solid rgba(255,255,255,.04);
+  }
+  .voice-card.do-card {
+    background: rgba(74,124,89,.08);
+    border-color: rgba(74,124,89,.3);
+  }
+  .voice-card.dont-card {
+    background: rgba(139,58,58,.08);
+    border-color: rgba(139,58,58,.3);
+  }
+  .voice-card h4 {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    margin-bottom: var(--sp-4);
+  }
+  .voice-card.do-card h4 { color: var(--success); }
+  .voice-card.dont-card h4 { color: var(--error); }
+  .voice-item {
+    font-size: 13px;
+    line-height: 1.6;
+    padding: var(--sp-3) 0;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+    color: var(--mist);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+  .voice-item:last-child { border-bottom: none; }
+  .voice-item::before {
+    flex-shrink: 0;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .voice-card.do-card .voice-item::before {
+    content: '✓';
+    color: var(--success);
+  }
+  .voice-card.dont-card .voice-item::before {
+    content: '✕';
+    color: var(--error);
+  }
+
+  .principles-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-4);
+  }
+  .principle {
+    background: var(--charcoal);
+    border-radius: var(--r-md);
+    padding: var(--sp-6);
+    border: 1px solid rgba(255,255,255,.04);
+    transition: border-color .3s, transform .3s;
+  }
+  .principle:hover {
+    border-color: rgba(201,150,58,.3);
+    transform: translateY(-4px);
+  }
+  .principle-icon {
+    font-size: 24px;
+    margin-bottom: var(--sp-3);
+    filter: grayscale(0);
+  }
+  .principle h4 {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: var(--sp-2);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .principle p {
+    font-size: 12px;
+    color: var(--smoke);
+    line-height: 1.6;
+  }
+
+  /* ─────────────────────────────────────────
+     FOOTER
+  ───────────────────────────────────────── */
+  footer {
+    background: var(--obsidian);
+    border-top: 1px solid var(--charcoal);
+    padding: var(--sp-8);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer .footer-brand {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--silver);
+    letter-spacing: .1em;
+  }
+  footer .footer-brand span { color: var(--gold); }
+  footer p {
+    font-size: 11px;
+    color: var(--smoke);
+  }
+
+  /* ─────────────────────────────────────────
+     UTILITIES
+  ───────────────────────────────────────── */
+  .max-content {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .mt-sm { margin-top: var(--sp-4); }
+  .mt-md { margin-top: var(--sp-6); }
+  .mt-lg { margin-top: var(--sp-8); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAV
+══════════════════════════════════════ -->
+<nav>
+  <a class="nav-brand" href="#cover"><span>4DX</span> VENTURES</a>
+  <ul class="nav-links">
+    <li><a href="#foundation">Foundation</a></li>
+    <li><a href="#colors">Color</a></li>
+    <li><a href="#typography">Typography</a></li>
+    <li><a href="#tokens">Tokens</a></li>
+    <li><a href="#elements">Elements</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════
+     01 · COVER
+══════════════════════════════════════ -->
+<section id="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-accent-line"></div>
+
+  <div class="cover-inner">
+    <div class="cover-eyebrow">Brand Identity Guidelines · 2026</div>
+
+    <div class="cover-wordmark">
+      4D<em>X</em>
+    </div>
+    <div class="cover-sub">Ventures</div>
+
+    <div class="cover-divider"></div>
+
+    <p class="cover-tagline">Africa's leader in technology investing — bold, precise, and built for the future.</p>
+  </div>
+
+  <div class="cover-meta">
+    <div class="cover-meta-left">
+      Visual Language · Color System · Typography<br>
+      Design Tokens · Brand Voice · 2026
+    </div>
+    <div class="cover-meta-right">01</div>
+  </div>
+
+  <div class="cover-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     02 · BRAND FOUNDATION
+══════════════════════════════════════ -->
+<section id="foundation">
+  <div class="max-content">
+    <div class="section-label reveal">02 · Foundation</div>
+    <h2 class="section-title reveal reveal-delay-1">Who We Are</h2>
+    <p class="section-desc reveal reveal-delay-2">The beliefs, purpose, and strategic pillars that shape every decision, communication, and design expression.</p>
+
+    <div class="foundation-grid reveal reveal-delay-3">
+      <div class="foundation-card large">
+        <h3>Mission</h3>
+        <p>We identify, back, and grow exceptional technology companies transforming Africa's economy — turning bold ideas into market-defining businesses.</p>
+      </div>
+      <div class="foundation-card">
+        <h3>Vision</h3>
+        <p>A world where Africa's most ambitious founders access the capital, networks, and expertise needed to compete on a global stage.</p>
+      </div>
+      <div class="foundation-card">
+        <h3>Values</h3>
+        <p>Excellence without compromise. Long-term thinking over short-term gain. Radical transparency with founders and LPs. Conviction-driven investing.</p>
+      </div>
+    </div>
+
+    <div class="pillars-row">
+      <div class="pillar reveal reveal-delay-1">
+        <div class="pillar-num">01</div>
+        <h4>Technology First</h4>
+        <p>We invest exclusively in technology-enabled businesses reshaping markets across the continent.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-2">
+        <div class="pillar-num">02</div>
+        <h4>Conviction Capital</h4>
+        <p>Concentrated bets on exceptional founders building for scale, not spray-and-pray portfolio construction.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-3">
+        <div class="pillar-num">03</div>
+        <h4>Operator Network</h4>
+        <p>Deep relationships with operators, regulators, and corporates that create unfair advantage for our companies.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-4">
+        <div class="pillar-num">04</div>
+        <h4>Patient Growth</h4>
+        <p>Structured for long-term value creation — patient where necessary, decisive when opportunity demands.</p>
+      </div>
+    </div>
+
+    <div class="metrics-strip">
+      <div class="metric reveal reveal-delay-1">
+        <div class="metric-value">$250M+</div>
+        <div class="metric-label">Assets Under Management</div>
+      </div>
+      <div class="metric reveal reveal-delay-2">
+        <div class="metric-value">40+</div>
+        <div class="metric-label">Portfolio Companies</div>
+      </div>
+      <div class="metric reveal reveal-delay-3">
+        <div class="metric-value">12+</div>
+        <div class="metric-label">African Markets</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     03 · COLOR SYSTEM
+══════════════════════════════════════ -->
+<section id="colors">
+  <div class="max-content">
+    <div class="section-label reveal">03 · Color System</div>
+    <h2 class="section-title reveal reveal-delay-1">The Palette</h2>
+    <p class="section-desc reveal reveal-delay-2">A dark-first color system anchored in near-black with Signal Gold as the primary accent. Click any swatch to copy its hex code.</p>
+
+    <div class="color-group-title reveal">Primary Brand Colors</div>
+    <div class="color-grid reveal reveal-delay-1">
+      <div class="color-swatch" onclick="copyHex(this, '#C9963A')">
+        <div class="swatch-block" style="background:#C9963A;">
+          <span class="swatch-copy">Copy hex</span>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Gold</div>
+          <div class="swatch-hex">#C9963A</div>
+        </div>
+      </div>
+      <div class="color-swatch" onclick="copyHex(this, '#E8C97A')">
+        <div class="swatch-block" style="background:#E8C97A;">
+          <span class="swatch-copy" style="color:#111">Copy hex</span>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Gold Light</div>
+          <div class="swatch-hex">#E8C97A</div>
+        </div>
+      </div>
+      <div class="color-swatch" onclick="copyHex(this, '#8A6420')">
+        <div class="swatch-block" style="background:#8A6420;">
+          <span class="swatch-copy">Copy hex</span>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Gold Dark</div>
+          <div class="swatch-hex">#8A6420</div>
+        </div>
+      </div>
+      <div class="color-swatch" onclick="copyHex(this, '#0A0A0A')">
+        <div class="swatch-block" style="background:#0A0A0A; border:1px solid #222;">
+          <span class="swatch-copy">Copy hex</span>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Obsidian</div>
+          <div class="swatch-hex">#0A0A0A</div>
+        </div>
+      </div>
+      <div class="color-swatch" onclick="copyHex(this, '#FFFFFF')">
+        <div class="swatch-block" style="background:#FFFFFF;">
+          <span class="swatch-copy" style="color:#111">Copy hex</span>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">White</div>
+          <div class="swatch-hex">#FFFFFF</div>
+        </div>
+      </div>
+      <div class="color-swatch" onclick="copyHex(this, '#F6F4EF')">
+        <div class="swatch-block" style="background:#F6F4EF;">
+          <span class="swatch-copy" style="color:#111">Copy hex</span>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Ivory</div>
+          <div class="swatch-hex">#F6F4EF</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="color-group-title reveal mt-lg">Neutral Scale</div>
+    <div class="color-grid reveal reveal-delay-1">
+      <div class="color-swatch" onclick="copyHex(this,'#111111')">
+        <div class="swatch-block" style="background:#111111;border:1px solid #222;"><span class="swatch-copy">Copy hex</span></div>
+        <div class="swatch-info"><div class="swatch-name">Ink</div><div class="swatch-hex">#111111</div></div>
+      </div>
+      <div class="color-swatch" onclick="copyHex(this,'#1C1C1C')">
+        <div class="swatch-block" style="background:#1C1C1C;"><span class="swatch-copy">Copy hex</span></div>
+        <div class="swatch-info"><div class="swatch-name">Charcoal</div><div class="swatch-hex">#1C1C1C</div></div>
+      </div>
+      <div class="color-swatch" onclick="copyHex(this,'#3D3D3D')">
+        <div class="swatch-block" style="background:#3D3D3D;"><span class="swatch-copy">Copy hex</span></div>
+        <div class="swatch-info"><div class="swatch-name">Graphite</div><div class="swatch-hex">#3D3D3D</div></div>
+      </div>
+      <div class="color-swatch" onclick="copyHex(this,'#6B6B6B')">
+        <div class="swatch-block" style="background:#6B6B6B;"><span class="swatch-copy">Copy hex</span></div>
+        <div class="swatch-info"><div class="swatch-name">Smoke</div><div class="swatch-hex">#6B6B6B</div></div>
+      </div>
+      <div class="color-swatch" onclick="copyHex(this,'#A8A8A8')">
+        <div class="swatch-block" style="background:#A8A8A8;"><span class="swatch-copy">Copy hex</span></div>
+        <div class="swatch-info"><div class="swatch-name">Silver</div><div class="swatch-hex">#A8A8A8</div></div>
+      </div>
+      <div class="color-swatch" onclick="copyHex(this,'#D4D0CA')">
+        <div class="swatch-block" style="background:#D4D0CA;"><span class="swatch-copy" style="color:#111">Copy hex</span></div>
+        <div class="swatch-info"><div class="swatch-name">Mist</div><div class="swatch-hex">#D4D0CA</div></div>
+      </div>
+    </div>
+
+    <div class="color-group-title reveal mt-lg">Semantic Colors</div>
+    <div class="color-grid reveal reveal-delay-1">
+      <div class="color-swatch" onclick="copyHex(this,'#4A7C59')">
+        <div class="swatch-block" style="background:#4A7C59;"><span class="swatch-copy">Copy hex</span></div>
+        <div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-hex">#4A7C59</div></div>
+      </div>
+      <div class="color-swatch" onclick="copyHex(this,'#3A6494')">
+        <div class="swatch-block" style="background:#3A6494;"><span class="swatch-copy">Copy hex</span></div>
+        <div class="swatch-info"><div class="swatch-name">Info</div><div class="swatch-hex">#3A6494</div></div>
+      </div>
+      <div class="color-swatch" onclick="copyHex(this,'#C9963A')">
+        <div class="swatch-block" style="background:#C9963A;"><span class="swatch-copy">Copy hex</span></div>
+        <div class="swatch-info"><div class="swatch-name">Warning</div><div class="swatch-hex">#C9963A</div></div>
+      </div>
+      <div class="color-swatch" onclick="copyHex(this,'#8B3A3A')">
+        <div class="swatch-block" style="background:#8B3A3A;"><span class="swatch-copy">Copy hex</span></div>
+        <div class="swatch-info"><div class="swatch-name">Error</div><div class="swatch-hex">#8B3A3A</div></div>
+      </div>
+    </div>
+
+    <div class="color-usage-grid reveal mt-lg">
+      <div class="color-usage-card">
+        <h4>Background Hierarchy</h4>
+        <div class="color-usage-bar">
+          <div style="width:60%;background:#0A0A0A;border:1px solid #222;border-radius:99px 0 0 99px;"></div>
+          <div style="width:25%;background:#111111;"></div>
+          <div style="width:15%;background:#1C1C1C;border-radius:0 99px 99px 0;"></div>
+        </div>
+        <div class="usage-legend">
+          <span><span class="usage-dot" style="background:#0A0A0A;border:1px solid #444;"></span>Page (Obsidian 60%)</span>
+          <span><span class="usage-dot" style="background:#111111;"></span>Section (Ink 25%)</span>
+          <span><span class="usage-dot" style="background:#1C1C1C;"></span>Card (Charcoal 15%)</span>
+        </div>
+      </div>
+      <div class="color-usage-card">
+        <h4>Text Hierarchy</h4>
+        <div class="color-usage-bar">
+          <div style="width:40%;background:#FFFFFF;border-radius:99px 0 0 99px;"></div>
+          <div style="width:30%;background:#F6F4EF;"></div>
+          <div style="width:20%;background:#A8A8A8;"></div>
+          <div style="width:10%;background:#6B6B6B;border-radius:0 99px 99px 0;"></div>
+        </div>
+        <div class="usage-legend">
+          <span><span class="usage-dot" style="background:#FFFFFF;"></span>Primary</span>
+          <span><span class="usage-dot" style="background:#F6F4EF;"></span>Secondary</span>
+          <span><span class="usage-dot" style="background:#A8A8A8;"></span>Tertiary</span>
+          <span><span class="usage-dot" style="background:#6B6B6B;"></span>Disabled</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     04 · TYPOGRAPHY
+══════════════════════════════════════ -->
+<section id="typography">
+  <div class="max-content">
+    <div class="section-label reveal">04 · Typography</div>
+    <h2 class="section-title reveal reveal-delay-1">Type System</h2>
+    <p class="section-desc reveal reveal-delay-2">Three typeface families working in concert — geometric display, humanist body, and monospace utility — each purposeful in its role.</p>
+
+    <div class="type-families reveal reveal-delay-2">
+      <div class="type-family-card">
+        <div class="type-role">Display — Syne</div>
+        <div class="type-specimen-large" style="font-family:'Syne',sans-serif;">Aa Bb 0–9</div>
+        <div class="type-meta">
+          <strong>Syne</strong><br>
+          Weights: 400, 500, 600, 700, 800<br>
+          Use: Headlines, labels, wordmark, metrics<br>
+          Pairs with: Nunito Sans body
+        </div>
+      </div>
+      <div class="type-family-card">
+        <div class="type-role">Body — Nunito Sans</div>
+        <div class="type-specimen-large" style="font-family:'Nunito Sans',sans-serif;font-weight:400;">Aa Bb 0–9</div>
+        <div class="type-meta">
+          <strong>Nunito Sans</strong><br>
+          Weights: 300, 400, 600, 700, 800<br>
+          Use: Paragraphs, UI text, captions<br>
+          Pairs with: Syne headings
+        </div>
+      </div>
+      <div class="type-family-card">
+        <div class="type-role">Mono — JetBrains Mono</div>
+        <div class="type-specimen-large mono">&lt;code/&gt;</div>
+        <div class="type-meta">
+          <strong>JetBrains Mono</strong><br>
+          Weights: 400, 500<br>
+          Use: Code, tokens, hex codes, technical data<br>
+          Character: precise, technical
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label reveal">Type Scale</div>
+    <table class="type-scale-table reveal reveal-delay-1">
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>Size</th>
+          <th>Weight</th>
+          <th>Line Height</th>
+          <th>Specimen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="ts-name">display-2xl</span></td>
+          <td><span class="ts-size">80px</span></td>
+          <td><span class="ts-weight">800</span></td>
+          <td><span class="ts-weight">.9</span></td>
+          <td><span class="ts-specimen" style="font-family:'Syne',sans-serif;font-size:48px;font-weight:800;letter-spacing:-.03em;">4DX</span></td>
+        </tr>
+        <tr>
+          <td><span class="ts-name">display-xl</span></td>
+          <td><span class="ts-size">48px</span></td>
+          <td><span class="ts-weight">800</span></td>
+          <td><span class="ts-weight">1.05</span></td>
+          <td><span class="ts-specimen" style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;">Brand Identity</span></td>
+        </tr>
+        <tr>
+          <td><span class="ts-name">display-lg</span></td>
+          <td><span class="ts-size">36px</span></td>
+          <td><span class="ts-weight">700</span></td>
+          <td><span class="ts-weight">1.1</span></td>
+          <td><span class="ts-specimen" style="font-family:'Syne',sans-serif;font-size:28px;font-weight:700;">Africa's Boldest Fund</span></td>
+        </tr>
+        <tr>
+          <td><span class="ts-name">heading-xl</span></td>
+          <td><span class="ts-size">24px</span></td>
+          <td><span class="ts-weight">700</span></td>
+          <td><span class="ts-weight">1.3</span></td>
+          <td><span class="ts-specimen" style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;">Investment Strategy</span></td>
+        </tr>
+        <tr>
+          <td><span class="ts-name">heading-md</span></td>
+          <td><span class="ts-size">18px</span></td>
+          <td><span class="ts-weight">600</span></td>
+          <td><span class="ts-weight">1.4</span></td>
+          <td><span class="ts-specimen" style="font-size:17px;font-weight:600;">Portfolio Companies</span></td>
+        </tr>
+        <tr>
+          <td><span class="ts-name">body-lg</span></td>
+          <td><span class="ts-size">16px</span></td>
+          <td><span class="ts-weight">400</span></td>
+          <td><span class="ts-weight">1.7</span></td>
+          <td><span class="ts-specimen" style="font-size:15px;color:#D4D0CA;">We invest in exceptional technology companies</span></td>
+        </tr>
+        <tr>
+          <td><span class="ts-name">body-sm</span></td>
+          <td><span class="ts-size">13px</span></td>
+          <td><span class="ts-weight">400</span></td>
+          <td><span class="ts-weight">1.6</span></td>
+          <td><span class="ts-specimen" style="font-size:13px;color:#A8A8A8;">Supporting text, metadata, captions</span></td>
+        </tr>
+        <tr>
+          <td><span class="ts-name">label</span></td>
+          <td><span class="ts-size">10px</span></td>
+          <td><span class="ts-weight">700</span></td>
+          <td><span class="ts-weight">1.4</span></td>
+          <td><span class="ts-specimen" style="font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#C9963A;">SECTION LABEL · 2026</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-label reveal">Weight Specimens</div>
+    <div class="weight-row reveal reveal-delay-1">
+      <div class="weight-item">
+        <div class="weight-label">Light · 300</div>
+        <div class="weight-demo" style="font-weight:300;">Africa Rising</div>
+      </div>
+      <div class="weight-item">
+        <div class="weight-label">Regular · 400</div>
+        <div class="weight-demo" style="font-weight:400;">Africa Rising</div>
+      </div>
+      <div class="weight-item">
+        <div class="weight-label">SemiBold · 600</div>
+        <div class="weight-demo" style="font-weight:600;">Africa Rising</div>
+      </div>
+      <div class="weight-item">
+        <div class="weight-label">Bold · 700</div>
+        <div class="weight-demo" style="font-weight:700;">Africa Rising</div>
+      </div>
+      <div class="weight-item">
+        <div class="weight-label">ExtraBold · 800</div>
+        <div class="weight-demo" style="font-weight:800;">Africa Rising</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     05 · DESIGN TOKENS
+══════════════════════════════════════ -->
+<section id="tokens">
+  <div class="max-content">
+    <div class="section-label reveal">05 · Design Tokens</div>
+    <h2 class="section-title reveal reveal-delay-1">Spatial System</h2>
+    <p class="section-desc reveal reveal-delay-2">The spatial scale, shape tokens, elevation system, and grid specs that keep every layout consistent.</p>
+
+    <div class="tokens-grid">
+      <div class="token-group reveal">
+        <h3>Spacing Scale</h3>
+        <div class="spacing-item">
+          <div class="spacing-meta"><span class="spacing-token">--sp-1</span><span class="spacing-val">4px</span></div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:3%;"></div></div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-meta"><span class="spacing-token">--sp-2</span><span class="spacing-val">8px</span></div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:6%;"></div></div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-meta"><span class="spacing-token">--sp-3</span><span class="spacing-val">12px</span></div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:9%;"></div></div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-meta"><span class="spacing-token">--sp-4</span><span class="spacing-val">16px</span></div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:12%;"></div></div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-meta"><span class="spacing-token">--sp-5</span><span class="spacing-val">24px</span></div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:18%;"></div></div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-meta"><span class="spacing-token">--sp-6</span><span class="spacing-val">32px</span></div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:25%;"></div></div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-meta"><span class="spacing-token">--sp-7</span><span class="spacing-val">48px</span></div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:37%;"></div></div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-meta"><span class="spacing-token">--sp-8</span><span class="spacing-val">64px</span></div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:50%;"></div></div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-meta"><span class="spacing-token">--sp-9</span><span class="spacing-val">96px</span></div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:75%;"></div></div>
+        </div>
+        <div class="spacing-item">
+          <div class="spacing-meta"><span class="spacing-token">--sp-10</span><span class="spacing-val">128px</span></div>
+          <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:100%;"></div></div>
+        </div>
+      </div>
+
+      <div class="token-group reveal reveal-delay-2">
+        <h3>Border Radius</h3>
+        <div class="radius-row" style="margin-bottom:var(--sp-6);">
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius:2px;"></div>
+            <div class="radius-token">--r-sm</div>
+            <div class="radius-px">2px</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius:6px;"></div>
+            <div class="radius-token">--r-md</div>
+            <div class="radius-px">6px</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius:12px;"></div>
+            <div class="radius-token">--r-lg</div>
+            <div class="radius-px">12px</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius:20px;"></div>
+            <div class="radius-token">--r-xl</div>
+            <div class="radius-px">20px</div>
+          </div>
+          <div class="radius-item">
+            <div class="radius-box" style="border-radius:999px;"></div>
+            <div class="radius-token">--r-full</div>
+            <div class="radius-px">pill</div>
+          </div>
+        </div>
+
+        <h3>Elevation</h3>
+        <div class="elevation-row">
+          <div class="elevation-item">
+            <div class="elevation-box" style="box-shadow:0 1px 3px rgba(0,0,0,.4);"></div>
+            <div class="elevation-label">--shadow-sm</div>
+          </div>
+          <div class="elevation-item">
+            <div class="elevation-box" style="box-shadow:0 4px 16px rgba(0,0,0,.5);"></div>
+            <div class="elevation-label">--shadow-md</div>
+          </div>
+          <div class="elevation-item">
+            <div class="elevation-box" style="box-shadow:0 12px 40px rgba(0,0,0,.6);"></div>
+            <div class="elevation-label">--shadow-lg</div>
+          </div>
+          <div class="elevation-item">
+            <div class="elevation-box" style="box-shadow:0 0 40px rgba(201,150,58,.2);"></div>
+            <div class="elevation-label">--shadow-gold</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-spec reveal reveal-delay-1">
+        <div class="spec-item">
+          <div class="spec-value">12</div>
+          <div class="spec-label">Column Grid</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-value">24px</div>
+          <div class="spec-label">Gutter</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-value">1200px</div>
+          <div class="spec-label">Max Width</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-value">64px</div>
+          <div class="spec-label">Side Margin</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     06 · BRAND ELEMENTS
+══════════════════════════════════════ -->
+<section id="elements">
+  <div class="max-content">
+    <div class="section-label reveal">06 · Brand Elements</div>
+    <h2 class="section-title reveal reveal-delay-1">Logo & Voice</h2>
+    <p class="section-desc reveal reveal-delay-2">How the logo is applied across contexts, and the language principles that define how 4DX Ventures communicates.</p>
+
+    <div class="section-label reveal">Logo Contexts</div>
+    <div class="logo-row reveal reveal-delay-1">
+      <div class="logo-card dark">
+        <div class="logo-mark">
+          <span class="logo-4dx">4DX</span>
+          <span class="logo-ventures">Ventures</span>
+          <div class="logo-rule"></div>
+        </div>
+        <span class="logo-card-label">✓ On Dark (preferred)</span>
+      </div>
+      <div class="logo-card light">
+        <div class="logo-mark">
+          <span class="logo-4dx">4DX</span>
+          <span class="logo-ventures">Ventures</span>
+          <div class="logo-rule"></div>
+        </div>
+        <span class="logo-card-label" style="color:#6B6B6B;">✓ On Light (permitted)</span>
+      </div>
+      <div class="logo-card dont">
+        <div class="logo-mark">
+          <span class="logo-4dx">4DX</span>
+          <span class="logo-ventures">Ventures</span>
+          <div class="logo-rule"></div>
+        </div>
+        <span class="logo-card-label">✕ Never stretch or recolor</span>
+      </div>
+    </div>
+
+    <div class="section-label reveal mt-lg">Voice Do's &amp; Don'ts</div>
+    <div class="voice-grid reveal reveal-delay-1">
+      <div class="voice-card do-card">
+        <h4>✓ We do</h4>
+        <div class="voice-item">Speak with precision — specific numbers, named markets, proven outcomes.</div>
+        <div class="voice-item">Lead with conviction. State a position clearly before qualifying it.</div>
+        <div class="voice-item">Use active voice and present tense. We invest, we build, we back.</div>
+        <div class="voice-item">Honor context — acknowledge the complexity of African markets without hedging our optimism.</div>
+        <div class="voice-item">Be direct with founders about risk, timelines, and our expectations.</div>
+      </div>
+      <div class="voice-card dont-card">
+        <h4>✕ We don't</h4>
+        <div class="voice-item">Use vague impact language: "transformative", "game-changing", "revolutionary".</div>
+        <div class="voice-item">Lead with disclaimers or hedge our positions before making them.</div>
+        <div class="voice-item">Speak about Africa as a monolith or use patronizing development language.</div>
+        <div class="voice-item">Over-promise or use promotional superlatives without evidence.</div>
+        <div class="voice-item">Use jargon that obscures rather than clarifies our thinking.</div>
+      </div>
+    </div>
+
+    <div class="section-label reveal mt-lg">Communication Principles</div>
+    <div class="principles-row reveal reveal-delay-1">
+      <div class="principle">
+        <div class="principle-icon">⚡</div>
+        <h4>Precise</h4>
+        <p>Every word earns its place. We say more with less and back claims with data.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-icon">🌍</div>
+        <h4>Grounded</h4>
+        <p>Our optimism is earned. We cite evidence and respect the complexity of emerging markets.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-icon">🎯</div>
+        <h4>Decisive</h4>
+        <p>We take positions and defend them. Ambiguity is a sign of unclear thinking, not nuance.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-icon">🤝</div>
+        <h4>Human</h4>
+        <p>Behind every investment is a founder. We write to people, not to markets or audiences.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand"><span>4DX</span> VENTURES</div>
+  <p>Brand Identity Guidelines · 2026 · Confidential</p>
+</footer>
+
+<!-- Toast notification -->
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+  /* ── Scroll reveal ── */
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── Copy hex on click ── */
+  function copyHex(el, hex) {
+    navigator.clipboard.writeText(hex).then(() => {
+      const toast = document.getElementById('toast');
+      toast.textContent = `Copied ${hex}`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    });
+  }
+
+  /* ── Smooth active nav highlight ── */
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.style.color = '');
+        const id = entry.target.id;
+        const active = document.querySelector(`.nav-links a[href="#${id}"]`);
+        if (active) active.style.color = 'var(--gold)';
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => sectionObserver.observe(s));
+</script>
+</body>
+</html>
